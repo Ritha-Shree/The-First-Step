@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Very Important Question</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* INITIAL BACKGROUND: Romantic Anime */
+            background: url('https://i.pinimg.com/originals/2b/66/58/2b665821bbf820fe03f57b4936fc0714.jpg') no-repeat center center/cover;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            transition: background 0.5s ease; /* Smooth transition for background change */
+        }
+
+        /* The soft pink overlay for the initial romantic state */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 182, 193, 0.3);
+            z-index: -1;
+            transition: background 0.5s ease;
+        }
+
+        /* --- THE VIBE SHIFT CSS --- */
+        /* This class gets added when they click YES */
+        body.party-mode {
+            /* PARTY BACKGROUND: Disco Lights GIF */
+            background: url('https://media1.tenor.com/m/FOpyS29Mn4IAAAAd/titanic.gif') no-repeat center center/cover !important;
+        }
+
+        body.party-mode::before {
+            /* Change the pink overlay to a dark club overlay */
+            background: rgba(0, 0, 0, 0.5); 
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 90%;
+            width: 450px;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        .gif-container {
+            width: 100%;
+            height: 220px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden; /* Keeps images contained */
+            border: 3px solid white;
+            /* Optional: adds a background color if the image doesn't fill the box completely */
+            background-color: #fff0f5; 
+        }
+
+        /* --- THE FIX IS HERE --- */
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            /* Changed from 'cover' to 'contain' so the whole image is visible */
+            object-fit: contain; 
+        }
+        /* ----------------------- */
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4785;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Style for the success text */
+        .success-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            color: #2c3e50;
+            text-transform: uppercase;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 60px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        button {
+            font-size: 1.1rem;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ff7eb3, #ff758c);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 100, 150, 0.4);
+        }
+
+        #yesBtn:hover { transform: scale(1.05); }
+
+        #noBtn {
+            background-color: white;
+            color: #ff7eb3;
+            border: 2px solid #ffbad2;
+            position: absolute;
+            z-index: 10;
+        }
+
+        /* Success Screen Styles */
+        .success-screen {
+            display: none;
+            animation: zoomIn 0.5s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="proposal-content">
+            <div class="gif-container">
+                <img src="https://media1.tenor.com/m/sWOt7J9cg3UAAAAd/funny-dogs-cute.gif" alt="Cute dogs">
+            </div>
+            
+            <h1 id="question">Will you be my Valentine? 👉👈</h1>
+            
+            <div class="buttons">
+                <button id="yesBtn" onclick="acceptProposal()">Yes, I will! 💖</button>
+                <button id="noBtn" onmouseover="dodge()">No</button>
+            </div>
+        </div>
+
+        <div id="success-screen" class="success-screen">
+            <div class="gif-container">
+                <img src="https://media1.tenor.com/m/F7Cd9OI_XRQAAAAd/kid-meme.gif" alt="Dancing Boy Meme">
+            </div>
+            
+            <div class="success-text">
+                <h1>LET'S GOOOOOO! 🎉</h1>
+                <p style="margin-top: 15px; font-weight: bold;">Get ready for the best date ever.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const pleas = [
+            "Wait, my heart is racing! >///<",
+            "Are you trying to tease me? 🥺",
+            "We'd be so cute together! 💕",
+            "Don't look away! 🌸",
+            "Thinking about it? 👉👈",
+            "I promise I'm fun! ✨"
+        ];
+
+        let yesScale = 1; 
+
+        function dodge() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 80);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+
+            const randomPlea = pleas[Math.floor(Math.random() * pleas.length)];
+            document.getElementById('question').innerText = randomPlea;
+
+            yesScale += 0.08; 
+            document.getElementById('yesBtn').style.transform = `scale(${yesScale})`;
+        }
+
+        function acceptProposal() {
+            // 1. Hide the proposal phase
+            document.getElementById('proposal-content').style.display = 'none';
+            
+            // 2. Show the success phase
+            document.getElementById('success-screen').style.display = 'block';
+            
+            // 3. ACTIVATE PARTY MODE! (This changes the background vibe)
+            document.body.classList.add('party-mode');
+        }
+    </script>
+</body>
+</html>
